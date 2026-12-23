@@ -1,4 +1,5 @@
 import { useLayoutEffect } from 'react'
+import { StoreTop } from './components/Storefront'
 import { BUSINESS_NAME } from './config'
 import { InventoryActions } from './inventory/actions'
 import { pages, useRoute } from './pages'
@@ -16,6 +17,7 @@ export default function App() {
     <InventoryActions>
       <div className="app">
         <nav className="nav" aria-label="Main">
+          <div className="awning" />
           <p className="brand">{BUSINESS_NAME}</p>
           {pages.map(({ id, label, Icon }) => (
             <a
@@ -30,6 +32,7 @@ export default function App() {
           ))}
         </nav>
         <main className="content">
+          <StoreTop />
           <Page params={params} />
         </main>
       </div>

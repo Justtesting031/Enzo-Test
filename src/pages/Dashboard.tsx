@@ -2,6 +2,7 @@ import { useState } from 'react'
 import BarList from '../components/BarList'
 import { SummaryIcon } from '../components/Icons'
 import MovementChart from '../components/MovementChart'
+import { StoreBanner } from '../components/Storefront'
 import StatusTag from '../components/StatusTag'
 import Welcome from '../components/Welcome'
 import { formatNumber, formatWholeMoney } from '../format'
@@ -67,6 +68,7 @@ export default function Dashboard() {
   return (
     <>
       {header}
+      <StoreBanner />
 
       {products.some((item) => item.id.startsWith(SAMPLE_PREFIX)) && (
         <div className="notice">
