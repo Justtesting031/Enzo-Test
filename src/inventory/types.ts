@@ -30,6 +30,8 @@ export interface Movement {
   /** Signed: negative when stock leaves */
   change: number
   note: string
+  /** Stock out that was lost, damaged or expired. Stock out without this was sold. */
+  lost?: boolean
   at: number
 }
 

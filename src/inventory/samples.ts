@@ -42,7 +42,7 @@ export function createSamples(): InventoryData {
     const id = `${SAMPLE_PREFIX}${n}`
     const restock = restockAt * 3
     let onHand = 0
-    const move = (type: MovementType, change: number, note: string, time: number) => {
+    const move = (type: MovementType, change: number, note: string, time: number, lost = false) => {
       onHand += change
       const movement: Movement = {
         id: `${id}-${data.movements.length}`,
@@ -52,6 +52,7 @@ export function createSamples(): InventoryData {
         note,
         at: time,
       }
+      if (lost) movement.lost = true
       data.movements.push(movement)
     }
 
@@ -71,6 +72,9 @@ export function createSamples(): InventoryData {
       }
       const sold = Math.min(onHand, Math.round(perDay * (0.5 + random())))
       if (sold > 0) move('out', -sold, 'Daily sales', at(day, 18))
+      if ((day + n * 5) % 23 === 0 && onHand > 0) {
+        move('out', -Math.min(onHand, 2), 'Damaged', at(day, 19), true)
+      }
     }
   })
   return data

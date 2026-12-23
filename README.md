@@ -21,6 +21,9 @@ If PowerShell blocks `npm` with a script execution error, use `npm.cmd` instead.
   in words, ready to copy
 - **Inventory** - products with search, filters and sorting. Select a name to edit or delete
   it, or Update stock to record stock in, stock out or a new count
+- **Sales & loss** - total sales, cost of goods sold, lost stock and the overall profit or loss,
+  for all time or a shorter period, with the top products. Stock out counts as sold unless
+  Lost or damaged is chosen; deleting a product also removes its sales and losses
 - **Stock history** - every stock change, by day
 
 ## Data

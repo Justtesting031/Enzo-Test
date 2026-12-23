@@ -29,6 +29,12 @@ export const BoxIcon = () => (
   </Icon>
 )
 
+export const SalesIcon = () => (
+  <Icon>
+    <path d="m3 17 6-6 4 4 8-8M15 7h6v6" />
+  </Icon>
+)
+
 export const HistoryIcon = () => (
   <Icon>
     <circle cx="12" cy="12" r="8.500" />

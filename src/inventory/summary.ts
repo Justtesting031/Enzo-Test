@@ -28,8 +28,12 @@ export function summarize(
   const upToEnd = movements.filter((item) => item.at < end)
   const inRange = upToEnd.filter((item) => item.at >= start)
 
-  const describe = (type: 'in' | 'out', price: 'cost' | 'price', priceLabel: string) => {
-    const items = inRange.filter((item) => item.type === type)
+  const describe = (
+    matches: (item: Movement) => boolean,
+    price: 'cost' | 'price',
+    priceLabel: string,
+  ) => {
+    const items = inRange.filter(matches)
     if (items.length === 0) return 'None'
     const units = items.reduce((sum, item) => sum + Math.abs(item.change), 0)
     const value = items.reduce(
@@ -41,8 +45,15 @@ export function summarize(
   }
 
   const lines = [
-    { label: 'Stock in', text: describe('in', 'cost', 'at cost') },
-    { label: 'Stock out', text: describe('out', 'price', 'at selling price') },
+    { label: 'Stock in', text: describe(({ type }) => type === 'in', 'cost', 'at cost') },
+    {
+      label: 'Sold',
+      text: describe(({ type, lost }) => type === 'out' && !lost, 'price', 'at selling price'),
+    },
+    {
+      label: 'Lost or damaged',
+      text: describe(({ type, lost }) => type === 'out' && Boolean(lost), 'cost', 'at cost'),
+    },
   ]
 
   const top = getTopMovers(inRange, from, 3)

@@ -167,8 +167,15 @@ export function deleteProduct(id: string) {
   return deleted ? () => addAll({ products, movements }) : null
 }
 
-export function addMovement(productId: string, type: MovementType, change: number, note: string) {
+export function addMovement(
+  productId: string,
+  type: MovementType,
+  change: number,
+  note: string,
+  lost = false,
+) {
   const movement: Movement = { id: newId(), productId, type, change, note, at: Date.now() }
+  if (lost) movement.lost = true
   return update((current) => ({ ...current, movements: [...current.movements, movement] }))
 }
 

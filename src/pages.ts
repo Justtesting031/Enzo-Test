@@ -1,8 +1,9 @@
 import { useSyncExternalStore, type ComponentType } from 'react'
-import { BoxIcon, DashboardIcon, HistoryIcon } from './components/Icons'
+import { BoxIcon, DashboardIcon, HistoryIcon, SalesIcon } from './components/Icons'
 import Dashboard from './pages/Dashboard'
 import History from './pages/History'
 import Inventory from './pages/Inventory'
+import Sales from './pages/Sales'
 
 export interface PageProps {
   /** Options after the page name in the URL, e.g. #/inventory?status=low */
@@ -20,6 +21,7 @@ interface PageEntry {
 export const pages: PageEntry[] = [
   { id: 'dashboard', label: 'Dashboard', Icon: DashboardIcon, Page: Dashboard },
   { id: 'inventory', label: 'Inventory', Icon: BoxIcon, Page: Inventory },
+  { id: 'sales', label: 'Sales & loss', Icon: SalesIcon, Page: Sales },
   { id: 'history', label: 'Stock history', Icon: HistoryIcon, Page: History },
 ]
 

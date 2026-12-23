@@ -1,4 +1,4 @@
-import type { Movement } from './types'
+import type { Movement, StockedProduct } from './types'
 
 export const ranges = [
   { id: '7d', label: 'Last 7 days', buckets: 7, days: 1 },
@@ -52,6 +52,57 @@ export function getTopMovers(movements: Movement[], start: Date, limit: number) 
     .map(([productId, units]) => ({ productId, units }))
     .sort((a, b) => b.units - a.units)
     .slice(0, limit)
+}
+
+export const salesPeriods: { id: string; label: string; start: (today: Date) => Date }[] = [
+  { id: 'all', label: 'All time', start: () => new Date(0) },
+  {
+    id: 'today',
+    label: 'Today',
+    start: (today) => new Date(today.getFullYear(), today.getMonth(), today.getDate()),
+  },
+  {
+    id: '7d',
+    label: 'Last 7 days',
+    start: (today) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 6),
+  },
+  {
+    id: 'month',
+    label: 'This month',
+    start: (today) => new Date(today.getFullYear(), today.getMonth(), 1),
+  },
+  {
+    id: 'year',
+    label: 'This year',
+    start: (today) => new Date(today.getFullYear(), 0, 1),
+  },
+]
+
+/** Money from stock sold (at selling price), what it cost, and stock lost (at cost). */
+export function getSales(products: StockedProduct[], movements: Movement[], start: Date) {
+  const byProduct = new Map(
+    products.map(({ id, name, cost, price }) => [
+      id,
+      { id, name, unitCost: cost, unitPrice: price, sales: 0, cost: 0, losses: 0 },
+    ]),
+  )
+  const total = { sales: 0, cost: 0, losses: 0 }
+  for (const { productId, type, change, at, lost } of movements) {
+    const item = byProduct.get(productId)
+    if (!item || type !== 'out' || at < start.getTime()) continue
+    const cost = -change * item.unitCost
+    if (lost) {
+      item.losses += cost
+      total.losses += cost
+    } else {
+      const sales = -change * item.unitPrice
+      item.sales += sales
+      item.cost += cost
+      total.sales += sales
+      total.cost += cost
+    }
+  }
+  return { ...total, byProduct: [...byProduct.values()] }
 }
 
 /** Round axis values from 0 to at least `max`. */

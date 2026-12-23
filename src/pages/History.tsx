@@ -95,6 +95,7 @@ export default function History() {
                       <span className="muted small">
                         {[
                           movementTypes.find(({ id }) => id === item.type)?.label,
+                          item.type === 'out' && (item.lost ? 'Lost or damaged' : 'Sold'),
                           item.note,
                           formatTime(item.at),
                         ]
